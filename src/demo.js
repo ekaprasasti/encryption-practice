@@ -119,10 +119,11 @@ function demonstrateDataProtectionScenario() {
     const hashedPassword = passwordHashing.hashPassword(userData.password);
     console.log('Password berhasil di-hash');
     
-    console.log('\n2. Enkripsi data pribadi dengan AES');
+    console.log('\n2. Enkripsi data pribadi dengan AES (dengan random salt)');
     const masterKey = 'masterKey123';
     const encryptedPersonalInfo = symEncryption.encryptPersonalData(userData.personalInfo, masterKey);
     console.log('Data pribadi berhasil dienkripsi');
+    console.log('Random salt yang digunakan:', encryptedPersonalInfo.salt);
     
     console.log('\n3. Generate key pair untuk komunikasi');
     const { publicKey, privateKey } = asymEncryption.generateKeyPair();

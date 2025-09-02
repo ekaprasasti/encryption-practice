@@ -47,21 +47,26 @@ class SymmetricEncryption {
     }
 
     encryptPersonalData(personalData, password) {
-        const key = crypto.scryptSync(password, 'salt', this.keyLength);
-        const encrypted = {};
+        const salt = crypto.randomBytes(16);
+        const key = crypto.scryptSync(password, salt, this.keyLength);
+        const encrypted = {
+            salt: salt.toString('hex'),
+            data: {}
+        };
         
         for (const [field, value] of Object.entries(personalData)) {
-            encrypted[field] = this.encrypt(String(value), key);
+            encrypted.data[field] = this.encrypt(String(value), key);
         }
         
         return encrypted;
     }
 
     decryptPersonalData(encryptedData, password) {
-        const key = crypto.scryptSync(password, 'salt', this.keyLength);
+        const salt = Buffer.from(encryptedData.salt, 'hex');
+        const key = crypto.scryptSync(password, salt, this.keyLength);
         const decrypted = {};
         
-        for (const [field, encryptedValue] of Object.entries(encryptedData)) {
+        for (const [field, encryptedValue] of Object.entries(encryptedData.data)) {
             decrypted[field] = this.decrypt(encryptedValue, key);
         }
         
