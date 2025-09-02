@@ -1,0 +1,15 @@
+{
+  "name": "privacy-encryption-poc",
+  "version": "1.0.0",
+  "description": "Proof of Concept untuk teknik enkripsi data pribadi",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "demo": "node src/demo.js"
+  },
+  "dependencies": {
+    "crypto": "^1.0.1"
+  },
+  "author": "Your Name",
+  "license": "MIT"
+}
